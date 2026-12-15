@@ -30,7 +30,15 @@ or the number of distinct values associated with each key in a collection
 of key-value pairs.
 
 ## Examples
-See [BEAM-7703](https://issues.apache.org/jira/browse/BEAM-7703) for updates.
+
+**Example**: to estimate the number of distinct elements in a `PCollection`, use
+`ApproximateUnique.globally(sampleSize)`. A larger sample size gives a smaller
+estimation error. Use `ApproximateUnique.perKey(sampleSize)` to estimate the number
+of distinct values for each key of a `PCollection` of key-value pairs.
+
+{{< playground height="700px" >}}
+{{< playground_snippet language="java" path="SDK_JAVA_ApproximateUnique" show="main_section" >}}
+{{< /playground >}}
 
 ## Related transforms
 * [HllCount](/documentation/transforms/java/aggregation/hllcount)
